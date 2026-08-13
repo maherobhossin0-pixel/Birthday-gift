@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 🎂</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #8e44ad);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 700px;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      padding: 45px 25px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      animation: appear 1.2s ease;
+    }
+
+    .cake {
+      font-size: 80px;
+      animation: bounce 1.5s infinite alternate;
+    }
+
+    h1 {
+      margin: 15px 0;
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(255,255,255,0.7);
+      animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 6vw, 2.5rem);
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      line-height: 1.7;
+      margin: 15px auto;
+      max-width: 550px;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 1.1rem;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      background: white;
+      color: #e84393;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 30px rgba(255,255,255,0.4);
+    }
+
+    /* Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -120px;
+      width: 55px;
+      height: 70px;
+      border-radius: 50%;
+      z-index: 1;
+      animation: float 8s linear infinite;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 80px;
+      background: rgba(255,255,255,0.7);
+      left: 50%;
+      top: 68px;
+    }
+
+    .balloon:nth-child(1) {
+      left: 8%;
+      background: #ff4757;
+      animation-delay: 0s;
+    }
+
+    .balloon:nth-child(2) {
+      left: 25%;
+      background: #1e90ff;
+      animation-delay: 2s;
+    }
+
+    .balloon:nth-child(3) {
+      right: 25%;
+      background: #2ed573;
+      animation-delay: 1s;
+    }
+
+    .balloon:nth-child(4) {
+      right: 8%;
+      background: #ffa502;
+      animation-delay: 3s;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -20px;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-120vh);
+      }
+    }
+
+    @keyframes bounce {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-15px);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px white;
+      }
+      to {
+        text-shadow: 0 0 35px white, 0 0 60px #ffeaa7;
+      }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 35px 18px;
+      }
+
+      .cake {
+        font-size: 65px;
+      }
+
+      button {
+        width: 90%;
+      }
+
+      .balloon {
+        width: 40px;
+        height: 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Balloons -->
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+
+  <div class="container">
+    <div class="card">
+
+      <div class="cake">🎂</div>
+
+      <h1>Happy Birthday!</h1>
+
+      <!-- Change the name here -->
+      <h2>Dear <span id="name">Your Name</span> 🎉</h2>
+
+      <p>
+        Wishing you a day filled with happiness, laughter,
+        love, and unforgettable memories! 💖
+      </p>
+
+      <p class="message">
+        May all your dreams come true and may this new year
+        of your life be your best one yet! ✨🥳
+      </p>
+
+      <button onclick="celebrate()">
+        🎊 Celebrate! 🎊
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+
+      const colors = [
+        "#ff4757",
+        "#ffa502",
+        "#2ed573",
+        "#1e90ff",
+        "#e84393",
+        "#ffeaa7",
+        "#ffffff"
+      ];
+
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.backgroundColor =
+        colors[Math.floor(Math.random() * colors.length)];
+
+      confetti.style.width =
+        Math.random() * 8 + 5 + "px";
+
+      confetti.style.height =
+        Math.random() * 8 + 5 + "px";
+
+      confetti.style.animationDuration =
+        Math.random() * 3 + 2 + "s";
+
+      confetti.style.transform =
+        `rotate(${Math.random() * 360}deg)`;
+
+      document.body.appendChild(confetti);
+
+      setTimeout(() => {
+        confetti.remove();
+      }, 6000);
+    }
+
+    function celebrate() {
+      // Create lots of confetti
+      for (let i = 0; i < 150; i++) {
+        setTimeout(() => {
+          createConfetti();
+        }, i * 15);
+      }
+    }
+
+    // Automatic confetti when page loads
+    window.onload = function () {
+      celebrate();
+    };
+  </script>
+
+</body>
+</html>
